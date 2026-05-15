@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rate Card 2026 — eazzyou</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --rose: #F2A7C3; --rose-lt: #FCE8F1; --rose-dk: #C4658F;
+  --cream: #FDF6F0; --blush: #F9EEF3; --mauve: #D4A0B5; --mauved: #9B6B83;
+  --tx: #2E1A24; --txs: #9B7A87; --bd: #F0D9E5; --white: #FFFFFF;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--cream); color: var(--tx);
+  min-height: 100vh; overflow-x: hidden;
+}
+body::before {
+  content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 700px 550px at -5% -5%, rgba(242,167,195,.22) 0%, transparent 60%),
+    radial-gradient(ellipse 600px 500px at 105% 105%, rgba(212,160,181,.18) 0%, transparent 60%),
+    radial-gradient(ellipse 400px 300px at 80% 15%, rgba(252,232,241,.14) 0%, transparent 60%);
+}
+
+/* ── SAKURA CANVAS ── */
+#sakura-canvas {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none; overflow: hidden;
+}
+.sakura {
+  position: absolute; top: -60px;
+  animation: sakura-fall linear infinite;
+  opacity: 0;
+}
+.sakura svg { display: block; }
+@keyframes sakura-fall {
+  0%   { opacity: 0; transform: translateY(0) rotate(0deg) translateX(0); }
+  5%   { opacity: .75; }
+  92%  { opacity: .45; }
+  100% { opacity: 0;
+         transform: translateY(110vh) rotate(var(--r,540deg)) translateX(var(--dx,30px)); }
+}
+@keyframes sakura-sway {
+  0%, 100% { margin-left: 0; }
+  50% { margin-left: var(--sway, 28px); }
+}
+
+/* ── NAV ── */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(253,246,240,.88); backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--bd); padding: 0 20px;
+}
+.nav-inner {
+  max-width: 700px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; height: 54px;
+}
+.nav-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 23px; font-weight: 600; font-style: italic;
+  color: var(--mauved); letter-spacing: .5px;
+}
+.nav-tnc {
+  font-size: 11.5px; color: var(--txs); text-decoration: none;
+  padding: 5px 14px; border-radius: 20px; border: 1px solid var(--bd);
+  letter-spacing: .5px; transition: all .25s;
+}
+.nav-tnc:hover { background: var(--rose-lt); color: var(--rose-dk); border-color: var(--rose); }
+
+/* ── PAGE ── */
+.page { max-width: 700px; margin: 0 auto; padding: 0 20px 80px; position: relative; z-index: 1; }
+
+/* ── HEADER ── */
+.header { text-align: center; padding: 80px 0 60px; }
+
+.header-ornament {
+  display: flex; align-items: center; justify-content: center;
+  gap: 14px; margin-bottom: 28px;
+  animation: fadeUp .7s ease both;
+}
+.header-ornament .orn-line { width: 48px; height: .5px; background: var(--mauve); opacity: .6; }
+.header-ornament .orn-diamond {
+  width: 7px; height: 7px; background: var(--rose);
+  transform: rotate(45deg); border-radius: 1px;
+}
+.header-ornament .orn-dot {
+  width: 4px; height: 4px; background: var(--mauve);
+  border-radius: 50%;
+}
+
+/* Decorative SVG bow above title */
+.header-bow-svg {
+  display: flex; justify-content: center; margin-bottom: 18px;
+  animation: fadeUp .7s ease .05s both;
+}
+.header-bow-svg svg { opacity: .85; }
+
+.header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(60px, 15vw, 96px);
+  font-weight: 300; line-height: .88; color: var(--tx); letter-spacing: -3px;
+  animation: fadeUp .8s ease .1s both;
+}
+.header h1 em { font-style: italic; color: var(--rose-dk); }
+
+.header-tagline {
+  margin-top: 18px; font-family: 'Cormorant Garamond', serif;
+  font-size: 17px; font-style: italic; color: var(--txs); letter-spacing: .3px;
+  animation: fadeUp .8s ease .22s both;
+}
+.header-pill {
+  display: inline-block; margin-top: 16px;
+  background: var(--rose-lt); color: var(--rose-dk);
+  font-size: 10px; font-weight: 500; letter-spacing: 2.5px;
+  text-transform: uppercase; padding: 5px 20px; border-radius: 20px;
+  border: 1px solid rgba(242,167,195,.4);
+  animation: fadeUp .8s ease .34s both;
+}
+.header-deco {
+  display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 30px;
+  animation: fadeUp .8s ease .46s both;
+}
+.header-deco span { width: 64px; height: .5px; background: var(--mauve); opacity: .5; }
+.header-deco i { color: var(--rose); font-style: normal; font-size: 12px; letter-spacing: 6px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── ACCORDION ── */
+.accordion-wrap { display: flex; flex-direction: column; gap: 10px; margin-bottom: 48px; }
+
+.acc {
+  background: var(--white); border: 1px solid var(--bd); border-radius: 18px;
+  overflow: hidden; transition: box-shadow .35s, border-color .35s;
+}
+.acc:hover { box-shadow: 0 6px 28px rgba(242,167,195,.14); }
+.acc.open {
+  border-color: rgba(212,160,181,.6);
+  box-shadow: 0 10px 36px rgba(242,167,195,.18);
+}
+
+.acc-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 24px; cursor: pointer; user-select: none;
+  transition: background .25s;
+}
+.acc-header:hover { background: rgba(252,232,241,.45); }
+.acc.open .acc-header { background: rgba(252,232,241,.55); }
+
+.acc-title-wrap { display: flex; align-items: center; gap: 16px; }
+
+/* Elegant Roman numeral / decorative marker */
+.acc-marker {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 1px solid var(--bd); background: var(--blush);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: border-color .25s, background .25s;
+}
+.acc.open .acc-marker, .acc-header:hover .acc-marker {
+  border-color: var(--rose); background: var(--rose-lt);
+}
+.acc-marker-inner {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--mauve); transition: background .25s;
+}
+.acc.open .acc-marker-inner, .acc-header:hover .acc-marker-inner {
+  background: var(--rose-dk);
+}
+
+.acc-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 400; font-style: italic; color: var(--mauved);
+  letter-spacing: .2px;
+}
+.acc-sub { font-size: 11px; color: var(--txs); margin-top: 2px; letter-spacing: .2px; }
+
+/* Chevron arrow */
+.acc-arrow {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 1px solid var(--bd); display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: transform .4s cubic-bezier(.4,0,.2,1), border-color .25s, background .25s;
+  color: var(--rose-dk);
+}
+.acc-arrow svg { display: block; }
+.acc.open .acc-arrow {
+  transform: rotate(180deg);
+  border-color: var(--rose); background: var(--rose-lt);
+}
+
+/* Accordion body */
+.acc-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height .5s cubic-bezier(.4,0,.2,1);
+}
+.acc.open .acc-body { max-height: 2400px; }
+.acc-inner { padding: 4px 22px 22px; }
+
+/* ── PRICE TABLE ── */
+.price-table {
+  width: 100%; border-collapse: collapse;
+  border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--bd);
+}
+.price-table thead tr { background: var(--blush); }
+.price-table th {
+  padding: 10px 16px; font-size: 10px; font-weight: 500;
+  letter-spacing: 2px; text-transform: uppercase; color: var(--mauved); text-align: left;
+}
+.price-table th:last-child { text-align: right; }
+.price-table td {
+  padding: 11px 16px; font-size: 13px; color: var(--tx);
+  border-top: 1px solid var(--bd); vertical-align: middle;
+}
+.price-table td:last-child { text-align: right; white-space: nowrap; }
+.price-table tr { transition: background .15s; }
+.price-table tr:hover td { background: rgba(252,232,241,.5); }
+.ps { font-weight: 500; color: var(--rose-dk); }
+.td-sub { font-size: 11px; color: var(--txs); margin-top: 3px; }
+
+/* ── PAKET GRID (Sosmed) ── */
+.paket-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 4px; }
+.paket {
+  background: var(--cream); border: 1px solid var(--bd); border-radius: 14px;
+  padding: 22px 14px; text-align: center; position: relative;
+  transition: border-color .25s, box-shadow .25s, transform .25s;
+}
+.paket:hover {
+  border-color: var(--rose); box-shadow: 0 6px 24px rgba(242,167,195,.2);
+  transform: translateY(-3px);
+}
+.paket.hot { border-color: rgba(242,167,195,.55); background: var(--rose-lt); }
+.paket-badge {
+  position: absolute; top: -11px; left: 50%; transform: translateX(-50%);
+  background: var(--rose-dk); color: white; font-size: 8.5px; font-weight: 500;
+  letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 12px; border-radius: 20px;
+}
+.paket-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 21px; font-style: italic; color: var(--tx); margin-bottom: 10px;
+}
+.paket-feat { font-size: 11.5px; color: var(--txs); line-height: 2.1; margin-bottom: 14px; }
+.paket-feat strong { color: var(--tx); font-weight: 500; }
+.paket-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 600; color: var(--mauved);
+}
+
+/* ── ADD-ONS ── */
+.addon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 4px; }
+.addon {
+  background: var(--blush); border: 1px solid var(--bd); border-radius: 10px;
+  padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
+}
+.addon-lbl { font-size: 13px; color: var(--tx); }
+.addon-val { font-size: 13px; font-weight: 500; color: var(--rose-dk); }
+
+/* ── TNC ── */
+.section-title {
+  font-family: 'Cormorant Garamond', serif; font-size: 13px; font-style: italic;
+  color: var(--txs); letter-spacing: 1px; margin-bottom: 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-title::after { content: ''; flex: 1; height: .5px; background: var(--bd); }
+.tnc-card {
+  background: var(--white); border: 1px solid var(--bd); border-radius: 18px;
+  padding: 28px 26px; margin-bottom: 48px;
+}
+.tnc-intro { font-size: 13px; color: var(--txs); margin-bottom: 18px; line-height: 1.7; font-style: italic; }
+.tnc-list { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+.tnc-list li { display: flex; gap: 12px; font-size: 13px; line-height: 1.65; }
+.tnc-heart {
+  flex-shrink: 0; margin-top: 3px; color: var(--rose-dk);
+  line-height: 1; font-size: 13px; opacity: .85;
+}
+.tnc-sign {
+  text-align: center; margin-top: 22px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px; font-style: italic; color: var(--rose-dk);
+}
+
+/* ── FOOTER ── */
+.footer { text-align: center; padding-top: 40px; border-top: 1px solid var(--bd); }
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 34px; font-weight: 300; font-style: italic; color: var(--mauved);
+}
+.footer-sub { font-size: 12px; color: var(--txs); margin-top: 6px; letter-spacing: .3px; }
+.footer-ornament {
+  display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px;
+}
+.footer-ornament .fo-line { width: 36px; height: .5px; background: var(--mauve); opacity: .4; }
+.footer-ornament .fo-diamond {
+  width: 5px; height: 5px; background: var(--rose);
+  transform: rotate(45deg); border-radius: 1px;
+}
+
+.note { font-size: 11px; color: var(--txs); margin-top: 8px; text-align: right; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 520px) {
+  .paket-grid { grid-template-columns: 1fr; }
+  .addon-grid { grid-template-columns: 1fr; }
+  .acc-header { padding: 17px 18px; }
+  .acc-inner { padding: 4px 16px 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── SAKURA CANVAS ── -->
+<div id="sakura-canvas"></div>
+
+<!-- ── NAV ── -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">eazzyou</div>
+    <a href="#tnc" class="nav-tnc">Terms &amp; Conditions</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- ── HEADER ── -->
+  <div class="header">
+
+    <!-- Elegant decorative top ornament -->
+    <div class="header-ornament">
+      <span class="orn-line"></span>
+      <span class="orn-dot"></span>
+      <span class="orn-diamond"></span>
+      <span class="orn-dot"></span>
+      <span class="orn-line"></span>
+    </div>
+
+    <!-- SVG ribbon / bow — purely decorative, no emoji -->
+    <div class="header-bow-svg">
+      <svg width="70" height="36" viewBox="0 0 70 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- left wing -->
+        <path d="M35 18 C28 10, 10 6, 4 14 C0 20, 8 26, 18 22 C24 20, 30 16, 35 18Z"
+              fill="rgba(242,167,195,.55)" stroke="rgba(196,101,143,.4)" stroke-width=".8"/>
+        <!-- right wing -->
+        <path d="M35 18 C42 10, 60 6, 66 14 C70 20, 62 26, 52 22 C46 20, 40 16, 35 18Z"
+              fill="rgba(242,167,195,.55)" stroke="rgba(196,101,143,.4)" stroke-width=".8"/>
+        <!-- left tail -->
+        <path d="M35 18 C30 22, 18 32, 14 31 C10 30, 13 26, 20 24 C26 22, 31 20, 35 18Z"
+              fill="rgba(212,160,181,.45)" stroke="rgba(196,101,143,.3)" stroke-width=".8"/>
+        <!-- right tail -->
+        <path d="M35 18 C40 22, 52 32, 56 31 C60 30, 57 26, 50 24 C44 22, 39 20, 35 18Z"
+              fill="rgba(212,160,181,.45)" stroke="rgba(196,101,143,.3)" stroke-width=".8"/>
+        <!-- knot -->
+        <circle cx="35" cy="18" r="4" fill="rgba(242,167,195,.8)" stroke="rgba(196,101,143,.5)" stroke-width=".8"/>
+        <circle cx="35" cy="18" r="2" fill="rgba(196,101,143,.6)"/>
+      </svg>
+    </div>
+
+    <h1>eazzy<em>ou</em></h1>
+    <div class="header-tagline">eazzyou can help with all your design needs</div>
+    <div class="header-pill">Rate Card 2026</div>
+    <div class="header-deco">
+      <span></span>
+      <i>✦ ✦ ✦</i>
+      <span></span>
+    </div>
+  </div>
+
+  <!-- ── ACCORDION ── -->
+  <div class="accordion-wrap">
+
+    <!-- HARGA INDIVIDU -->
+    <div class="acc" id="acc-individu">
+      <div class="acc-header" onclick="toggle('acc-individu')">
+        <div class="acc-title-wrap">
+          <div class="acc-marker"><div class="acc-marker-inner"></div></div>
+          <div>
+            <div class="acc-title">Individu</div>
+            <div class="acc-sub">Untuk umum, kantoran &amp; UMKM</div>
+          </div>
+        </div>
+        <div class="acc-arrow">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M2 4L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <table class="price-table">
+            <thead><tr><th>Item</th><th style="text-align:right">Harga</th></tr></thead>
+            <tbody>
+              <tr><td>Twibbon</td><td><span class="ps">Rp 50.000</span></td></tr>
+              <tr><td>Frame IG</td><td><span class="ps">Rp 50.000</span></td></tr>
+              <tr><td>Post Story</td><td><span class="ps">Rp 55.000</span></td></tr>
+              <tr><td>Postingan IG</td><td><span class="ps">Rp 65.000</span></td></tr>
+              <tr><td>Poster Publik</td><td><span class="ps">Rp 75.000</span></td></tr>
+              <tr><td>Poster UMKM</td><td><span class="ps">Rp 75.000</span></td></tr>
+              <tr><td>Mindmap</td><td><span class="ps">Rp 75.000</span></td></tr>
+              <tr><td>Pricelist Produk</td><td><span class="ps">Rp 85.000</span></td></tr>
+              <tr><td>Poster Infografis</td><td><span class="ps">Rp 100.000</span></td></tr>
+              <tr><td>Cover Buku</td><td><span class="ps">Rp 100.000</span></td></tr>
+              <tr><td>Leaflet</td><td><span class="ps">Rp 110.000</span></td></tr>
+              <tr><td>Carousel IG<div class="td-sub">5 slide · +Rp 20.000/slide tambahan</div></td><td><span class="ps">Rp 125.000</span></td></tr>
+              <tr><td>PowerPoint<div class="td-sub">10 slide (include cover &amp; penutup)</div></td><td><span class="ps">Rp 150.000</span></td></tr>
+              <tr><td>Booklet<div class="td-sub">min 8 hal · +Rp 25.000/hal tambahan</div></td><td><span class="ps">Rp 200.000</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- HARGA STUDENT -->
+    <div class="acc" id="acc-student">
+      <div class="acc-header" onclick="toggle('acc-student')">
+        <div class="acc-title-wrap">
+          <div class="acc-marker"><div class="acc-marker-inner"></div></div>
+          <div>
+            <div class="acc-title">Student</div>
+            <div class="acc-sub">Khusus pelajar &amp; mahasiswa</div>
+          </div>
+        </div>
+        <div class="acc-arrow">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M2 4L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <table class="price-table">
+            <thead><tr><th>Item</th><th style="text-align:right">Harga</th></tr></thead>
+            <tbody>
+              <tr><td>Twibbon</td><td><span class="ps">Rp 40.000</span></td></tr>
+              <tr><td>Frame IG</td><td><span class="ps">Rp 40.000</span></td></tr>
+              <tr><td>Post Story</td><td><span class="ps">Rp 44.000</span></td></tr>
+              <tr><td>Postingan IG</td><td><span class="ps">Rp 52.000</span></td></tr>
+              <tr><td>Poster Publik</td><td><span class="ps">Rp 60.000</span></td></tr>
+              <tr><td>Poster Produk</td><td><span class="ps">Rp 60.000</span></td></tr>
+              <tr><td>Mindmap</td><td><span class="ps">Rp 60.000</span></td></tr>
+              <tr><td>Pricelist Produk</td><td><span class="ps">Rp 68.000</span></td></tr>
+              <tr><td>Poster Infografis</td><td><span class="ps">Rp 80.000</span></td></tr>
+              <tr><td>PowerPoint Tugas<div class="td-sub">10 slide</div></td><td><span class="ps">Rp 80.000</span></td></tr>
+              <tr><td>Cover Buku</td><td><span class="ps">Rp 80.000</span></td></tr>
+              <tr><td>Leaflet</td><td><span class="ps">Rp 88.000</span></td></tr>
+              <tr><td>Carousel IG<div class="td-sub">5 slide · +Rp 20.000/slide tambahan</div></td><td><span class="ps">Rp 100.000</span></td></tr>
+              <tr><td>PowerPoint Seminar/Sidang<div class="td-sub">10 slide</div></td><td><span class="ps">Rp 120.000</span></td></tr>
+              <tr><td>Booklet<div class="td-sub">min 8 hal · +Rp 25.000/hal tambahan</div></td><td><span class="ps">Rp 160.000</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SOSMED FEED -->
+    <div class="acc" id="acc-feed">
+      <div class="acc-header" onclick="toggle('acc-feed')">
+        <div class="acc-title-wrap">
+          <div class="acc-marker"><div class="acc-marker-inner"></div></div>
+          <div>
+            <div class="acc-title">Social Media Post</div>
+            <div class="acc-sub">Paket feeds &amp; story siap pakai</div>
+          </div>
+        </div>
+        <div class="acc-arrow">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M2 4L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <div class="paket-grid">
+            <div class="paket">
+              <div class="paket-name">Starter</div>
+              <div class="paket-feat"><strong>3 feeds / story</strong><br>1x revisi<br>Link Canva ✦</div>
+              <div class="paket-price">Rp 255.000</div>
+            </div>
+            <div class="paket hot">
+              <div class="paket-badge">POPULER</div>
+              <div class="paket-name">Standard</div>
+              <div class="paket-feat"><strong>6 feeds / story</strong><br>2x revisi<br>Link Canva ✦</div>
+              <div class="paket-price">Rp 500.000</div>
+            </div>
+            <div class="paket">
+              <div class="paket-name">Premium</div>
+              <div class="paket-feat"><strong>9 feeds / story</strong><br>2x revisi<br>Link Canva ✦<br>Highlight cover ✦</div>
+              <div class="paket-price">Rp 720.000</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPOP FREEBIES -->
+    <div class="acc" id="acc-kpop">
+      <div class="acc-header" onclick="toggle('acc-kpop')">
+        <div class="acc-title-wrap">
+          <div class="acc-marker"><div class="acc-marker-inner"></div></div>
+          <div>
+            <div class="acc-title">K-pop Freebies</div>
+            <div class="acc-sub">Photocard, photostrip, poster &amp; more</div>
+          </div>
+        </div>
+        <div class="acc-arrow">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M2 4L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <table class="price-table">
+            <thead><tr><th>Item</th><th style="text-align:right">Harga</th></tr></thead>
+            <tbody>
+              <tr><td>Photocard Border</td><td><span class="ps">Rp 25.000</span></td></tr>
+              <tr><td>Photocard Holder</td><td><span class="ps">Rp 30.000</span></td></tr>
+              <tr><td>Photostrip</td><td><span class="ps">Rp 30.000</span></td></tr>
+              <tr><td>Bookmark</td><td><span class="ps">Rp 25.000</span></td></tr>
+              <tr><td>Handfan</td><td><span class="ps">Rp 35.000</span></td></tr>
+              <tr><td>Gantungan Kunci</td><td><span class="ps">Rp 30.000</span></td></tr>
+              <tr><td>Poster Birthday Idol</td><td><span class="ps">Rp 55.000</span></td></tr>
+              <tr><td>Poster GO</td><td><span class="ps">Rp 85.000</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADD-ONS -->
+    <div class="acc" id="acc-addon">
+      <div class="acc-header" onclick="toggle('acc-addon')">
+        <div class="acc-title-wrap">
+          <div class="acc-marker"><div class="acc-marker-inner"></div></div>
+          <div>
+            <div class="acc-title">Add-ons</div>
+            <div class="acc-sub">Layanan tambahan</div>
+          </div>
+        </div>
+        <div class="acc-arrow">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M2 4L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <div class="addon-grid">
+            <div class="addon"><span class="addon-lbl">Link Canva</span><span class="addon-val">+Rp 25.000</span></div>
+            <div class="addon"><span class="addon-lbl">In Rush (24 jam)</span><span class="addon-val">+50% harga</span></div>
+            <div class="addon"><span class="addon-lbl">Materi dari kami</span><span class="addon-val">+Rp 35.000</span></div>
+            <div class="addon"><span class="addon-lbl">Tidak dipublish</span><span class="addon-val">+Rp 10.000</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── TNC ── -->
+  <div id="tnc">
+    <div class="section-title">Terms &amp; Conditions</div>
+    <div class="tnc-card">
+      <p class="tnc-intro">hai teman-teman, sebelum order jasa eazzyou, yuk baca TnC berikut ya</p>
+      <ul class="tnc-list">
+        <li><span class="tnc-heart">♡</span><span>Tidak menerima desain untuk keperluan lomba</span></li>
+        <li><span class="tnc-heart">♡</span><span>Materi/konten dari customer, kami hanya desain. Butuh kami yang riset &amp; siapkan materi +Rp 35.000</span></li>
+        <li><span class="tnc-heart">♡</span><span>Jelaskan request sejelas mungkin, boleh sertakan referensi desain (bukan untuk dijiplak)</span></li>
+        <li><span class="tnc-heart">♡</span><span>DP 50% sebelum pengerjaan, pelunasan setelah desain selesai</span></li>
+        <li><span class="tnc-heart">♡</span><span>Revisi gratis 2x (ringan saja — tambah/hapus teks, tanpa ubah elemen, warna, atau layout). Revisi tambahan +Rp 15.000/sesi</span></li>
+        <li><span class="tnc-heart">♡</span><span>Durasi pengerjaan 2–3 hari. In rush (24 jam) +50% dari total harga</span></li>
+        <li><span class="tnc-heart">♡</span><span>Pembayaran via QRIS</span></li>
+        <li><span class="tnc-heart">♡</span><span>File dikirim via Google Drive/Canva (PNG/PDF). Link Canva +Rp 25.000</span></li>
+        <li><span class="tnc-heart">♡</span><span>Hasil desain dapat dijadikan portofolio eazzyou. Tidak mau dipublish? +Rp 10.000</span></li>
+        <li><span class="tnc-heart">♡</span><span>Desain yang sudah dikirim tidak dapat direvisi kembali</span></li>
+      </ul>
+      <div class="tnc-sign">eazzyou ♡</div>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <div class="footer">
+    <div class="footer-brand">eazzyou</div>
+    <div class="footer-sub">WhatsApp for order &amp; info · @eazzyou · Rate Card 2026</div>
+    <div class="footer-ornament">
+      <span class="fo-line"></span>
+      <span class="fo-diamond"></span>
+      <span class="fo-line"></span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ── Accordion ── */
+function toggle(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+/* ── Scroll entrance ── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.05 });
+
+document.querySelectorAll('.acc, .tnc-card').forEach((el, i) => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(22px)';
+  el.style.transition = `opacity .55s ease ${i * 0.09}s, transform .55s ease ${i * 0.09}s`;
+  observer.observe(el);
+});
+
+/* ── Sakura generator ── */
+(function() {
+  const canvas = document.getElementById('sakura-canvas');
+  const count = 22;
+
+  // Sakura petal SVG paths — 3 petal shape variants
+  const petalShapes = [
+    // Round petal
+    `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="16" viewBox="0 0 14 16">
+       <ellipse cx="7" cy="8" rx="5.5" ry="7" fill="FILL" opacity="0.85"/>
+     </svg>`,
+    // Pointed petal
+    `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="18" viewBox="0 0 12 18">
+       <path d="M6 0 C9 4 10 10 6 18 C2 10 3 4 6 0Z" fill="FILL" opacity="0.8"/>
+     </svg>`,
+    // Wide petal
+    `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="14" viewBox="0 0 18 14">
+       <ellipse cx="9" cy="7" rx="8" ry="6" fill="FILL" opacity="0.75"/>
+     </svg>`,
+    // Notched petal (sakura-like)
+    `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="15" viewBox="0 0 14 15">
+       <path d="M7 1 C11 2 13 6 12 10 C11 13 9 14 7 14 C5 14 3 13 2 10 C1 6 3 2 7 1Z" fill="FILL" opacity="0.82"/>
+       <path d="M7 1 C7 3 7 3 7 1Z" fill="rgba(255,255,255,.3)"/>
+     </svg>`,
+  ];
+
+  const colors = [
+    'rgba(242,167,195,0.9)',
+    'rgba(252,200,220,0.85)',
+    'rgba(255,182,193,0.8)',
+    'rgba(248,218,235,0.9)',
+    'rgba(235,150,185,0.85)',
+    'rgba(255,228,238,0.8)',
+  ];
+
+  for (let i = 0; i < count; i++) {
+    const petal = document.createElement('div');
+    petal.className = 'sakura';
+
+    const left     = Math.random() * 102;
+    const dur      = 7 + Math.random() * 12;     // 7–19s
+    const delay    = Math.random() * -20;          // stagger
+    const size     = 0.7 + Math.random() * 1.1;   // scale
+    const sway     = (Math.random() > .5 ? 1 : -1) * (20 + Math.random() * 45);
+    const rot      = (Math.random() > .5 ? 1 : -1) * (360 + Math.random() * 360);
+    const color    = colors[Math.floor(Math.random() * colors.length)];
+    const shape    = petalShapes[Math.floor(Math.random() * petalShapes.length)];
+    const svgStr   = shape.replace('FILL', color);
+
+    petal.style.cssText = `
+      left: ${left}%;
+      animation-name: sakura-fall, sakura-sway;
+      animation-duration: ${dur}s, ${(dur * .6).toFixed(1)}s;
+      animation-delay: ${delay}s, ${delay}s;
+      animation-timing-function: linear, ease-in-out;
+      animation-iteration-count: infinite, infinite;
+      animation-direction: normal, alternate;
+      --r: ${rot}deg;
+      --dx: ${sway}px;
+      --sway: ${sway * .6}px;
+      transform: scale(${size});
+      transform-origin: center;
+    `;
+    petal.innerHTML = svgStr;
+    canvas.appendChild(petal);
+  }
+})();
+</script>
+</body>
+</html>
